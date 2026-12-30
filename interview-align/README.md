@@ -27,7 +27,7 @@
 | 目录 | 用途 |
 | --- | --- |
 | `configs/` | SFT / DPO / predict / chat / export 的 YAML（`qwen3_0p6b_*`） |
-| `data/` | 切分后的数据与自定义 `dataset_info.json` 注册（不改 `/workspace/data` 原始 demo） |
+| `data/` | 切分后的数据与自定义 `dataset_info.json` 注册（不改仓库 `data/` 原始 demo） |
 | `scripts/` | 数据检查、切分、对比评估 |
 | `mini_loop/` | 手写 SFT / DPO 对照脚本，打印 token、mask、loss |
 | `tests/` | 项目级轻量测试（如有） |
@@ -37,10 +37,18 @@
 
 ## 本机训练与推理命令
 
-在 **LlamaFactory 仓库根目录**（`/workspace`）执行。
+先把分支拉到本机，再在 **LlamaFactory 仓库根目录**执行。
 
 ```bash
-# 本机 2x A5000：完整训练
+git fetch origin cursor/interview-align-sft-dpo-64d3
+git checkout cursor/interview-align-sft-dpo-64d3
+pip install -e .
+pip install -r requirements/metrics.txt
+
+# 本机 2x A5000：完整 SFT -> DPO
+bash interview-align/scripts/run_local_train.sh
+
+# 或分步执行
 CUDA_VISIBLE_DEVICES=0,1 llamafactory-cli train interview-align/configs/qwen3_0p6b_lora_sft.yaml
 CUDA_VISIBLE_DEVICES=0,1 llamafactory-cli train interview-align/configs/qwen3_0p6b_lora_dpo.yaml
 llamafactory-cli train interview-align/configs/qwen3_0p6b_baseline_predict.yaml

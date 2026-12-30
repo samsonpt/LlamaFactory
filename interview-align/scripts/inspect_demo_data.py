@@ -53,7 +53,7 @@ def assert_dpo_registered(dataset_info_path: Path) -> None:
 
 
 def main() -> None:
-    data = Path("/workspace/data")
+    data = Path(__file__).resolve().parents[2] / "data"
     print("alpaca_zh_demo", summarize_alpaca(data / "alpaca_zh_demo.json"))
     print("dpo_zh_demo", summarize_dpo(data / "dpo_zh_demo.json"))
     assert_dpo_registered(data / "dataset_info.json")

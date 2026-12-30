@@ -7,7 +7,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from inspect_demo_data import assert_dpo_registered, summarize_alpaca, summarize_dpo
 
-DATA = Path("/workspace/data")
+DATA = Path(__file__).resolve().parents[2] / "data"
 
 
 def test_alpaca_zh_demo_has_required_fields():

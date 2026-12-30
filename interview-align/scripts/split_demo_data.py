@@ -21,8 +21,9 @@ def _dump(path: Path, rows: list) -> None:
 
 
 def main() -> None:
-    src = Path("/workspace/data")
-    dst = Path("/workspace/interview-align/data")
+    repo_root = Path(__file__).resolve().parents[2]
+    src = repo_root / "data"
+    dst = repo_root / "interview-align" / "data"
     dst.mkdir(parents=True, exist_ok=True)
 
     alpaca = json.loads((src / "alpaca_zh_demo.json").read_text(encoding="utf-8"))
