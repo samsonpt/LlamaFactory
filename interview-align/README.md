@@ -5,7 +5,7 @@
 - **基座**：`Qwen/Qwen3-0.6B`，模板 `qwen3_nothink`
 - **第一阶段数据**：仅使用仓库自带公开演示集（`alpaca_zh_demo`、`identity`、`dpo_zh_demo`），不额外下载业务数据集
 - **算力目标**：本机 **2× NVIDIA A5000（24GB）** 上完成 LoRA SFT 与 LoRA DPO
-- **当前云主机**：已安装 LlamaFactory，**无 GPU**，只用于读代码、写配置与整理笔记，**不在这里训练**
+- **当前云主机**：已安装 LlamaFactory，**无 GPU**。完整 3 epoch 训练仍以本机 A5000 为准；若要在无 GPU 主机上快速跑通流程，改用 CPU 短跑（见下方命令）
 
 详细设计见项目文档：`llm-sft-dpo-interview-project-design.md`（Agent Store）。
 
@@ -26,7 +26,7 @@
 
 | 目录 | 用途 |
 | --- | --- |
-| `configs/` | SFT / DPO / predict / chat / export 的 YAML（后续任务添加） |
+| `configs/` | SFT / DPO / predict / chat / export 的 YAML（`qwen3_0p6b_*`） |
 | `data/` | 切分后的数据与自定义 `dataset_info.json` 注册（不改 `/workspace/data` 原始 demo） |
 | `scripts/` | 数据检查、切分、对比评估 |
 | `mini_loop/` | 手写 SFT / DPO 对照脚本，打印 token、mask、loss |
@@ -37,13 +37,22 @@
 
 ## 本机训练与推理命令
 
-在 **LlamaFactory 仓库根目录**（`/workspace`）执行。配置文件将在后续任务写入 `interview-align/configs/`。
+在 **LlamaFactory 仓库根目录**（`/workspace`）执行。
 
 ```bash
+# 本机 2x A5000：完整训练
 CUDA_VISIBLE_DEVICES=0,1 llamafactory-cli train interview-align/configs/qwen3_0p6b_lora_sft.yaml
 CUDA_VISIBLE_DEVICES=0,1 llamafactory-cli train interview-align/configs/qwen3_0p6b_lora_dpo.yaml
+llamafactory-cli train interview-align/configs/qwen3_0p6b_baseline_predict.yaml
+llamafactory-cli train interview-align/configs/qwen3_0p6b_sft_predict.yaml
+llamafactory-cli train interview-align/configs/qwen3_0p6b_dpo_predict.yaml
+python interview-align/scripts/compare_predictions.py
 llamafactory-cli chat interview-align/configs/qwen3_0p6b_lora_dpo_infer.yaml
 llamafactory-cli export interview-align/configs/qwen3_0p6b_lora_dpo_export.yaml
+
+# 无 GPU 时的 CPU 短跑：先确认流程，不替代完整 3 epoch
+llamafactory-cli train interview-align/configs/qwen3_0p6b_lora_sft.yaml bf16=false max_steps=20 max_samples=64 cutoff_len=512
+llamafactory-cli train interview-align/configs/qwen3_0p6b_lora_dpo.yaml bf16=false max_steps=10 max_samples=32 cutoff_len=512
 ```
 
 ## 两条学习线
