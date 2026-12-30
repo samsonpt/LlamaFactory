@@ -1,0 +1,44 @@
+{
+  "alpaca_zh_train": {
+    "file_name": "alpaca_zh_train.json"
+  },
+  "alpaca_zh_val": {
+    "file_name": "alpaca_zh_val.json"
+  },
+  "alpaca_zh_test": {
+    "file_name": "alpaca_zh_test.json"
+  },
+  "dpo_zh_train": {
+    "file_name": "dpo_zh_train.json",
+    "ranking": true,
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "conversations",
+      "chosen": "chosen",
+      "rejected": "rejected"
+    }
+  },
+  "dpo_zh_val": {
+    "file_name": "dpo_zh_val.json",
+    "ranking": true,
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "conversations",
+      "chosen": "chosen",
+      "rejected": "rejected"
+    }
+  },
+  "dpo_zh_test": {
+    "file_name": "dpo_zh_test.json",
+    "ranking": true,
+    "formatting": "sharegpt",
+    "columns": {
+      "messages": "conversations",
+      "chosen": "chosen",
+      "rejected": "rejected"
+    }
+  },
+  "identity": {
+    "file_name": "identity.json"
+  }
+}
