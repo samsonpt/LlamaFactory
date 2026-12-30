@@ -1,5 +1,5 @@
-model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
-adapter_name_or_path: saves/qwen3-4b/lora/sft
+model_name_or_path: Qwen/Qwen3-0.6B
+adapter_name_or_path: saves/qwen3-0.6b/lora/sft
 trust_remote_code: true
 
 stage: sft
@@ -14,6 +14,6 @@ max_samples: 80
 predict_with_generate: true
 per_device_eval_batch_size: 1
 
-output_dir: saves/qwen3-4b/predict/sft
+output_dir: saves/qwen3-0.6b/predict/sft
 overwrite_output_dir: true
 report_to: none

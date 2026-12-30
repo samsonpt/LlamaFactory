@@ -1,5 +1,5 @@
-model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
-adapter_name_or_path: saves/qwen3-4b/lora/sft
+model_name_or_path: Qwen/Qwen3-0.6B
+adapter_name_or_path: saves/qwen3-0.6b/lora/sft
 trust_remote_code: true
 
 stage: dpo
@@ -18,7 +18,7 @@ cutoff_len: 2048
 preprocessing_num_workers: 8
 dataloader_num_workers: 2
 
-output_dir: saves/qwen3-4b/lora/dpo
+output_dir: saves/qwen3-0.6b/lora/dpo
 logging_steps: 10
 save_steps: 100
 plot_loss: true

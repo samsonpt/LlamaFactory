@@ -8,9 +8,9 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE_ROOT = PROJECT_ROOT.parent
 
 DEFAULT_PREDICT_DIRS = {
-    "baseline": WORKSPACE_ROOT / "saves/qwen3-4b/predict/baseline",
-    "sft": WORKSPACE_ROOT / "saves/qwen3-4b/predict/sft",
-    "dpo": WORKSPACE_ROOT / "saves/qwen3-4b/predict/dpo",
+    "baseline": WORKSPACE_ROOT / "saves/qwen3-0.6b/predict/baseline",
+    "sft": WORKSPACE_ROOT / "saves/qwen3-0.6b/predict/sft",
+    "dpo": WORKSPACE_ROOT / "saves/qwen3-0.6b/predict/dpo",
 }
 
 

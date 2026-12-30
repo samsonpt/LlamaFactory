@@ -1,4 +1,4 @@
-model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+model_name_or_path: Qwen/Qwen3-0.6B
 trust_remote_code: true
 
 stage: sft
@@ -13,6 +13,6 @@ max_samples: 80
 predict_with_generate: true
 per_device_eval_batch_size: 1
 
-output_dir: saves/qwen3-4b/predict/baseline
+output_dir: saves/qwen3-0.6b/predict/baseline
 overwrite_output_dir: true
 report_to: none
