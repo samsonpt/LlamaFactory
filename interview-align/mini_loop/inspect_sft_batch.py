@@ -56,6 +56,9 @@ def apply_chat_ids(tokenizer, messages: list[dict[str, str]], *, add_generation_
     except TypeError:
         kwargs.pop("enable_thinking")
         ids = tokenizer.apply_chat_template(messages, **kwargs)
+    # 新版 transformers 在 tokenize=True 时返回 BatchEncoding，而不是 list[int]。
+    if hasattr(ids, "keys") and "input_ids" in ids:
+        ids = ids["input_ids"]
     if hasattr(ids, "tolist"):
         ids = ids.tolist()
     if ids and isinstance(ids[0], list):
